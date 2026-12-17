@@ -2,7 +2,7 @@ name: Is Avcisi
 
 on:
   schedule:
-    - cron: "*/15 * * * *"   # her 15 dakikada bir (GitHub yogunken birkac dakika gecikebilir)
+    - cron: "7,22,37,52 * * * *"   # her 15 dakikada bir (tam saat basindaki yogunluktan kacmak icin kaydirildi)
   workflow_dispatch:          # Actions sekmesinden elle de calistirilabilir
     inputs:
       ai_test:
