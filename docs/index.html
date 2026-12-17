@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İş Avcısı</title>
+<meta name="theme-color" content="#0e1116">
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1c2330; --line:#2a3240; --text:#e6edf3; --muted:#8b97a7;
+    --accent:#4cc38a; --accent2:#3b82f6; --warn:#f0b429;
+    --fl:#29b2fe; --bbb:#5aa2ff; --r10:#ff6b5a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{position:sticky;top:0;z-index:5;background:rgba(14,17,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px}
+  .top{display:flex;align-items:center;gap:12px;padding:14px 0 10px}
+  .logo{font-weight:700;font-size:19px;letter-spacing:.2px}
+  .logo span{color:var(--accent)}
+  .status{margin-left:auto;color:var(--muted);font-size:13px;text-align:right}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:middle}
+  .dot.old{background:var(--warn)}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 12px}
+  .chip{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#06210f;font-weight:600}
+  input[type=search]{flex:1;min-width:160px;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:6px 14px;font-size:14px;outline:none}
+  input[type=search]:focus{border-color:var(--accent2)}
+  .btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .btn:hover{border-color:var(--accent2)}
+  .btn.primary{background:var(--accent2);border-color:var(--accent2);color:#fff}
+  main{padding:16px 0 60px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+  .card.new{border-color:var(--accent);box-shadow:0 0 0 1px rgba(76,195,138,.25)}
+  .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+  .site{font-weight:700;font-size:11.5px;letter-spacing:.4px;text-transform:uppercase;padding:2px 8px;border-radius:6px;color:#0b0f14}
+  .site.Freelancer{background:var(--fl)} .site.BuiltByBit{background:var(--bbb)} .site.R10{background:var(--r10)}
+  .badge-new{background:var(--accent);color:#06210f;font-weight:700;border-radius:6px;padding:1px 7px;font-size:11px}
+  h2{font-size:16.5px;margin:8px 0 6px;line-height:1.35}
+  h2 a{color:var(--text);text-decoration:none} h2 a:hover{text-decoration:underline}
+  .facts{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;margin-bottom:6px}
+  .facts b{color:var(--accent)}
+  .ozet{color:#c3ccd7;font-size:13.5px;margin:6px 0 10px}
+  details{margin-top:8px}
+  summary{cursor:pointer;color:var(--accent2);font-size:13.5px;user-select:none}
+  pre{white-space:pre-wrap;word-wrap:break-word;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:13px/1.5 ui-monospace,Consolas,monospace;margin:8px 0}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .empty{text-align:center;color:var(--muted);padding:60px 20px}
+  .empty b{display:block;color:var(--text);font-size:17px;margin-bottom:6px}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--accent);color:#06210f;font-weight:600;padding:8px 16px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.show{opacity:1}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:20px 0 40px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="logo">🎯 İş <span>Avcısı</span></div>
+      <div class="status" id="status">yükleniyor…</div>
+    </div>
+    <div class="bar">
+      <button class="chip on" data-site="">Tümü</button>
+      <button class="chip" data-site="Freelancer">Freelancer</button>
+      <button class="chip" data-site="BuiltByBit">BuiltByBit</button>
+      <button class="chip" data-site="R10">R10</button>
+      <input type="search" id="ara" placeholder="Ara: python, minecraft, flutter…">
+      <button class="btn" id="bildirim" title="Sayfa açıkken yeni iş gelince tarayıcı bildirimi">🔔 Bildirim</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="liste"></main>
+<footer class="wrap">Bot her 15 dakikada bir tarar · sayfa 2 dakikada bir yenilenir · teklifleri sen gönderirsin</footer>
+<div class="toast" id="toast">Kopyalandı</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// tarayici hafizasi bazi ortamlarda calismayabilir; hata verirse bellekte tut
+const hafiza = {
+  _m: {},
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return this._m[k] ?? null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch(e){ this._m[k] = v; } }
+};
+
+let veri = {isler: []}, filtreSite = "", arama = "", bilinen = null;
+const sonZiyaret = Number(hafiza.get("sonZiyaret") || 0);
+hafiza.set("sonZiyaret", Math.floor(Date.now()/1000));
+
+function once(ts){
+  const d = Math.max(0, Math.floor(Date.now()/1000 - ts));
+  if (d < 60) return "az önce";
+  if (d < 3600) return Math.floor(d/60) + " dk önce";
+  if (d < 86400) return Math.floor(d/3600) + " saat önce";
+  return Math.floor(d/86400) + " gün önce";
+}
+
+function ciz(){
+  const q = arama.toLowerCase();
+  const isler = veri.isler.filter(i =>
+    (!filtreSite || i.site === filtreSite) &&
+    (!q || (i.baslik + " " + (i.ozet||"") + " " + i.kategori).toLowerCase().includes(q)));
+
+  const son = veri.son_tarama;
+  const eski = son && (Date.now()/1000 - son) > 45*60;
+  $("#status").innerHTML = son
+    ? `<span class="dot ${eski ? "old" : ""}"></span>son tarama ${once(son)} · ${veri.isler.length} iş`
+    : "henüz tarama yok";
+
+  if (!isler.length){
+    $("#liste").innerHTML = `<div class="empty"><b>${veri.isler.length ? "Bu filtrede iş yok" : "Henüz uygun iş bulunmadı"}</b>
+      Bot her 15 dakikada bir Freelancer, BuiltByBit ve R10'u tarıyor. Uygun bir iş çıkınca burada görünecek.</div>`;
+    return;
+  }
+
+  $("#liste").innerHTML = isler.map((i, n) => {
+    const yeni = i.bulundu > sonZiyaret;
+    return `<article class="card ${yeni ? "new" : ""}">
+      <div class="meta">
+        <span class="site ${esc(i.site)}">${esc(i.site)}</span>
+        ${yeni ? '<span class="badge-new">YENİ</span>' : ""}
+        <span>${once(i.bulundu)} bulundu</span>
+        <span>· ${esc(i.kategori)}</span>
+      </div>
+      <h2><a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.baslik)}</a></h2>
+      <div class="facts">
+        ${i.butce && i.butce !== "-" ? `<span>💰 <b>${esc(i.butce)}</b></span>` : ""}
+        ${i.teklif ? `<span>👥 ${esc(i.teklif)}</span>` : ""}
+      </div>
+      ${i.ozet ? `<div class="ozet">${esc(i.ozet)}${i.ozet.length >= 299 ? "…" : ""}</div>` : ""}
+      <details>
+        <summary>✍️ Hazır teklif metni</summary>
+        <pre id="t${n}">${esc(i.teklif_metni)}</pre>
+      </details>
+      <div class="actions">
+        <button class="btn" data-kopya="t${n}">📋 Teklifi kopyala</button>
+        <a class="btn primary" href="${esc(i.link)}" target="_blank" rel="noopener">İlana git →</a>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+async function yukle(){
+  try {
+    const r = await fetch("isler.json?t=" + Date.now(), {cache: "no-store"});
+    if (!r.ok) throw new Error(r.status);
+    veri = await r.json();
+    veri.isler = veri.isler || [];
+  } catch(e){
+    $("#status").textContent = "liste okunamadı, tekrar denenecek";
+    return;
+  }
+  const linkler = new Set(veri.isler.map(i => i.link));
+  if (bilinen){
+    const yeniler = veri.isler.filter(i => !bilinen.has(i.link));
+    if (yeniler.length){
+      document.title = `(${yeniler.length}) İş Avcısı`;
+      if ("Notification" in window && Notification.permission === "granted"){
+        new Notification(`🎯 ${yeniler.length} yeni iş`, {body: yeniler.slice(0,3).map(i => i.site + ": " + i.baslik).join("\n")});
+      }
+    }
+  }
+  bilinen = linkler;
+  ciz();
+}
+
+document.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".chip").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); filtreSite = b.dataset.site; ciz();
+});
+$("#ara").oninput = e => { arama = e.target.value; ciz(); };
+$("#liste").onclick = async e => {
+  const b = e.target.closest("[data-kopya]"); if (!b) return;
+  const metin = document.getElementById(b.dataset.kopya).textContent;
+  try { await navigator.clipboard.writeText(metin); }
+  catch(_) { const t = document.createElement("textarea"); t.value = metin; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+  $("#toast").classList.add("show"); setTimeout(() => $("#toast").classList.remove("show"), 1200);
+};
+$("#bildirim").onclick = async () => {
+  if (!("Notification" in window)) return alert("Bu tarayıcı bildirim desteklemiyor.");
+  const izin = await Notification.requestPermission();
+  $("#bildirim").textContent = izin === "granted" ? "🔔 Açık" : "🔕 Kapalı";
+};
+document.addEventListener("visibilitychange", () => { if (!document.hidden) document.title = "İş Avcısı"; });
+
+yukle();
+setInterval(yukle, 120000);
+setInterval(ciz, 60000);
+</script>
+</body>
+</html>

@@ -18,6 +18,8 @@ from bs4 import BeautifulSoup
 KLASOR = os.path.dirname(os.path.abspath(__file__))
 AYAR_DOSYASI = os.path.join(KLASOR, "ayarlar.json")
 GORULEN_DOSYASI = os.path.join(KLASOR, "gorulen.json")
+ISLER_DOSYASI = os.path.join(KLASOR, "docs", "isler.json")
+EN_FAZLA_KAYIT = 300
 TARAYICI = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                   "(KHTML, like Gecko) Chrome/131.0 Safari/537.36",
@@ -157,10 +159,16 @@ def freelancer(ayar, gorulen):
             if f.get("kimlik_isteyenleri_atla") and p.get("is_seller_kyc_required"):
                 continue
             yetenekler = " ".join(j.get("name", "") for j in p.get("jobs", []))
-            metin = f"{p.get('title', '')} {yetenekler}"
+            baslik = p.get("title", "")
+            metin = f"{baslik} {yetenekler}"
             tam_metin = metin + " " + (p.get("description") or "")
-            # yasak kelimeler aciklamada da aranir, uygunluk baslik + yeteneklere gore
-            if _kelime_var(tam_metin.lower(), ayar["yasak_kelimeler"]) or not uygun_mu(metin, ayar):
+            # yasak kelimeler her yerde aranir; uygunluk = baslikta uygun kelime VEYA
+            # istenen yeteneklerden en az 2'si bizim listemizde
+            if _kelime_var(tam_metin.lower(), ayar["yasak_kelimeler"]):
+                continue
+            bizim = {y.lower() for y in f.get("uygun_yetenekler", [])}
+            eslesen = [j.get("name", "") for j in p.get("jobs", []) if j.get("name", "").lower() in bizim]
+            if not (uygun_mu(baslik, ayar) or len(eslesen) >= 2):
                 continue
             c = p.get("currency") or {}
             bulunan.append({
@@ -261,12 +269,35 @@ def r10(ayar, gorulen):
 
 # ---------------------------------------------------------------- telegram
 
+def teklif_metni(is_, portfoy):
+    if is_["kategori"] == "r10":
+        return R10_SABLON.format(portfoy=portfoy)
+    return SABLONLAR[is_["kategori"]].format(portfoy=portfoy)
+
+
+def web_listesine_ekle(isler, portfoy):
+    """Bulunan isleri docs/isler.json'a ekler (web sayfasi bu dosyayi okur)."""
+    veri = yukle_json(ISLER_DOSYASI, {"isler": []})
+    mevcut = {i["link"] for i in veri["isler"]}
+    simdi = int(time.time())
+    for is_ in isler:
+        if is_["link"] in mevcut:
+            continue
+        kayit = dict(is_)
+        kayit["bulundu"] = simdi
+        kayit["teklif_metni"] = teklif_metni(is_, portfoy)
+        veri["isler"].insert(0, kayit)
+    veri["isler"] = veri["isler"][:EN_FAZLA_KAYIT]
+    veri["son_tarama"] = simdi
+    os.makedirs(os.path.dirname(ISLER_DOSYASI), exist_ok=True)
+    kaydet_json(ISLER_DOSYASI, veri)
+
+
 def telegram_gonder(metin):
     token = os.environ.get("TELEGRAM_TOKEN")
     chat = os.environ.get("TELEGRAM_CHAT_ID")
     if not token or not chat:
-        log("TELEGRAM_TOKEN / TELEGRAM_CHAT_ID yok, mesaj ekrana yaziliyor:\n" + metin)
-        return True
+        return True  # Telegram istege bagli; ayarlanmamissa sadece web sayfasi kullanilir
     try:
         r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage",
                           data={"chat_id": chat, "text": metin[:4000], "parse_mode": "HTML",
@@ -281,10 +312,7 @@ def telegram_gonder(metin):
 
 def mesaj_olustur(is_, portfoy):
     e = html.escape
-    if is_["kategori"] == "r10":
-        teklif = R10_SABLON.format(portfoy=portfoy)
-    else:
-        teklif = SABLONLAR[is_["kategori"]].format(portfoy=portfoy)
+    teklif = teklif_metni(is_, portfoy)
     satirlar = [
         f"🆕 <b>{e(is_['site'])}</b>: {e(is_['baslik'])}",
         f"💰 {e(is_['butce'])}   👥 {e(is_['teklif'])}",
@@ -315,9 +343,13 @@ def main():
         tum_isler += isler
         tum_yeni += yeni
 
+    # web sayfasi: uygun isler her zaman listeye eklenir (ilk calismada da)
+    web_listesine_ekle(tum_isler, ayar["portfoy"])
+    log(f"Web listesine {len(tum_isler)} is eklendi.")
+
+    # Telegram (istege bagli): ilk calismada eski ilanlarla bombardiman yapma
     if ilk_calisma:
-        log("Ilk calisma: mevcut ilanlar 'goruldu' olarak isaretlendi, bildirim gonderilmedi.")
-        telegram_gonder("✅ İş Avcısı çalışmaya başladı. Bundan sonra açılan uygun işleri buraya göndereceğim.")
+        telegram_gonder("✅ İş Avcısı çalışmaya başladı.")
     else:
         for is_ in tum_isler[:10]:
             telegram_gonder(mesaj_olustur(is_, ayar["portfoy"]))

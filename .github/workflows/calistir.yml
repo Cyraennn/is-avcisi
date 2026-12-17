@@ -36,6 +36,6 @@ jobs:
         run: |
           git config user.name "is-avcisi-bot"
           git config user.email "is-avcisi-bot@users.noreply.github.com"
-          git add gorulen.json
+          git add gorulen.json docs/isler.json
           git diff --cached --quiet || git commit -m "gorulen ilanlar guncellendi [skip ci]"
           git push
