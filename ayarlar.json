@@ -168,5 +168,18 @@
   "translator",
   "voice over",
   "video edit"
- ]
+ ],
+ "ai": {
+  "acik": true,
+  "_aciklama": "OpenRouter ucretsiz modelleri. Sirayla denenir, biri hata verirse sonrakine gecer. OPENROUTER_API_KEY secret'i gerekir.",
+  "modeller": [
+   "z-ai/glm-5.3:free",
+   "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "google/gemma-4-31b-it:free",
+   "openrouter/free"
+  ],
+  "en_az_puan": 6,
+  "tek_seferde_en_fazla_is": 8,
+  "profil": "Sezai Kumru, Turkiye'de (Izmir) universite ogrencisi, freelance yazilimci. Yapabildikleri: Python (otomasyon, web scraping, Telegram/Discord botlari, FastAPI), Java ile Minecraft Paper/Spigot plugin, Flutter ve React Native ile SADECE Android uygulama (Mac'i yok, iOS yapamaz), HTML/CSS/JS web siteleri, Roblox Luau scriptleri, API entegrasyonlari. Yapamadiklari/istemedikleri: iOS, 3D modelleme/tasarim, video edit, satis/pazarlama, ceviri, yuz yuze/yerel isler, kimlik dogrulamasi gerektiren isler, buyuk ekip/uzun sure tam zamanli isler. Asla: hile, spam, sahte takipci/yorum, CAPTCHA/ban atlatma, kumar, kisisel veri kazima, baskasinin urununu kopyalama. Portfoy: https://github.com/Cyraennn/klan-sistemi"
+ }
 }

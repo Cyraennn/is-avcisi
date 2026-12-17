@@ -178,6 +178,8 @@ def freelancer(ayar, gorulen):
                 "butce": f"{c.get('code', '')} {butce.get('minimum', '?')}-{butce.get('maximum', '?')} (~${round(usd)})",
                 "teklif": f"{teklif} teklif",
                 "ozet": (p.get("description") or "")[:300],
+                "aciklama": (p.get("description") or "")[:1500],
+                "yetenekler": yetenekler,
                 "kategori": kategori(metin),
             })
         time.sleep(1)
@@ -267,9 +269,96 @@ def r10(ayar, gorulen):
     return bulunan, yeni_idler
 
 
+# ---------------------------------------------------------------- yapay zeka (OpenRouter)
+
+AI_TALIMAT = """Sen bir freelance yazilimcinin is asistanisin. Asagidaki profile gore her ilani degerlendir.
+
+PROFIL:
+{profil}
+
+Her ilan icin:
+- "uygun": bu kisi bu isi gercekten yapabilir mi ve yapmali mi (true/false)
+- "puan": 0-10 arasi; yapabilirlik + kazanma sansi + butce/emek orani (dusuk teklif sayisi ve net tanim puani artirir)
+- "neden": Turkce, en fazla 1 kisa cumle
+- "teklif": uygunsa, ilana OZEL, samimi ve somut bir teklif metni. Ilanin dili Turkceyse (or. R10) Turkce, degilse Ingilizce yaz. 60-110 kelime. Ilandaki somut istekleri nasil yapacagini 1-2 cumleyle anlat, portfoy linkini ekle, teslimden once demo gosterebilecegini soyle, en sonda 1 net soru sor. Abartma, sahte deneyim uydurma, "I have X years" gibi seyler YAZMA.
+- "fiyat": uygunsa onerilen fiyat (ilanin para biriminde, butce araliginin icinde, ornek "USD 180")
+- "sure": uygunsa onerilen teslim suresi (ornek "5 gun")
+
+SADECE su formatta gecerli bir JSON dizi dondur, baska hicbir sey yazma:
+[{{"i":0,"uygun":true,"puan":7,"neden":"...","teklif":"...","fiyat":"...","sure":"..."}}]
+
+ILANLAR:
+{ilanlar}"""
+
+
+def _json_dizi_cikar(metin):
+    metin = re.sub(r"```(?:json)?", "", metin)
+    bas, son = metin.find("["), metin.rfind("]")
+    if bas == -1 or son == -1:
+        raise ValueError("JSON dizi bulunamadi")
+    return json.loads(metin[bas:son + 1])
+
+
+def ai_degerlendir(isler, ayar):
+    """Isleri OpenRouter ucretsiz modeline puanlatir. Anahtar yoksa ya da hata olursa
+    isleri oldugu gibi dondurur (anahtar kelime filtresi yine calismis olur)."""
+    a = ayar.get("ai", {})
+    anahtar = os.environ.get("OPENROUTER_API_KEY")
+    if not isler or not a.get("acik") or not anahtar:
+        return isler
+    secilen = isler[:a.get("tek_seferde_en_fazla_is", 8)]
+    kalan = isler[len(secilen):]
+    ilanlar = json.dumps([{
+        "i": n, "site": x["site"], "baslik": x["baslik"], "aciklama": (x.get("aciklama") or x.get("ozet") or "")[:900],
+        "yetenekler": x.get("yetenekler", ""), "butce": x["butce"], "teklif_sayisi": x["teklif"],
+    } for n, x in enumerate(secilen)], ensure_ascii=False)
+    istem = AI_TALIMAT.format(profil=a["profil"], ilanlar=ilanlar)
+
+    for model in a.get("modeller", []):
+        try:
+            r = requests.post("https://openrouter.ai/api/v1/chat/completions",
+                              headers={"Authorization": f"Bearer {anahtar}",
+                                       "HTTP-Referer": "https://github.com/Cyraennn/is-avcisi",
+                                       "X-Title": "Is Avcisi"},
+                              json={"model": model, "temperature": 0.3,
+                                    "messages": [{"role": "user", "content": istem}]},
+                              timeout=120)
+            if r.status_code != 200:
+                log(f"AI {model}: HTTP {r.status_code} {r.text[:150]}")
+                continue
+            icerik = r.json()["choices"][0]["message"]["content"] or ""
+            sonuclar = _json_dizi_cikar(icerik)
+        except Exception as e:
+            log(f"AI {model} hata: {e}")
+            continue
+        log(f"AI degerlendirmesi: {model}, {len(sonuclar)} sonuc")
+        en_az = a.get("en_az_puan", 6)
+        tutulan = []
+        for s_ in sonuclar:
+            try:
+                is_ = secilen[int(s_["i"])]
+            except (KeyError, ValueError, IndexError, TypeError):
+                continue
+            puan = int(float(s_.get("puan", 0)))
+            if not s_.get("uygun") or puan < en_az:
+                log(f"  elendi ({puan}): {is_['baslik'][:60]} - {s_.get('neden', '')}")
+                continue
+            is_["ai"] = {"model": model, "puan": puan, "neden": s_.get("neden", ""),
+                         "fiyat": s_.get("fiyat", ""), "sure": s_.get("sure", "")}
+            if s_.get("teklif"):
+                is_["ai_teklif"] = s_["teklif"].strip()
+            tutulan.append(is_)
+        tutulan.sort(key=lambda x: -x["ai"]["puan"])
+        return tutulan + kalan
+    log("AI kullanilamadi, anahtar kelime filtresiyle devam ediliyor.")
+    return isler
+
+
 # ---------------------------------------------------------------- telegram
 
 def teklif_metni(is_, portfoy):
+    if is_.get("ai_teklif"):
+        return is_["ai_teklif"]
     if is_["kategori"] == "r10":
         return R10_SABLON.format(portfoy=portfoy)
     return SABLONLAR[is_["kategori"]].format(portfoy=portfoy)
@@ -283,7 +372,7 @@ def web_listesine_ekle(isler, portfoy):
     for is_ in isler:
         if is_["link"] in mevcut:
             continue
-        kayit = dict(is_)
+        kayit = {k: v for k, v in is_.items() if k not in ("aciklama", "ai_teklif")}
         kayit["bulundu"] = simdi
         kayit["teklif_metni"] = teklif_metni(is_, portfoy)
         veri["isler"].insert(0, kayit)
@@ -342,6 +431,8 @@ def main():
         log(f"{ad}: {len(yeni)} yeni ilan, {len(isler)} uygun")
         tum_isler += isler
         tum_yeni += yeni
+
+    tum_isler = ai_degerlendir(tum_isler, ayar)
 
     # web sayfasi: uygun isler her zaman listeye eklenir (ilk calismada da)
     web_listesine_ekle(tum_isler, ayar["portfoy"])

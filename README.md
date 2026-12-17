@@ -7,6 +7,18 @@ Freelancer.com, BuiltByBit ve R10'daki yeni yazılım işlerini her 15 dakikada 
 - Ücretsizdir. GitHub Actions üzerinde çalışır, bilgisayarın açık olması gerekmez.
 - **Asla kendi başına teklif vermez.** Teklifi sen gönderirsin. Böylece hesapların spam ya da ban riskine girmez.
 
+## 🤖 Yapay zeka değerlendirmesi (OpenRouter, ücretsiz)
+
+Anahtar eklenirse her uygun iş, OpenRouter'ın **ücretsiz** modellerine gönderilir. Model işi senin profiline göre **0-10 arası puanlar**, 6'nın altında kalanları eler. Kalan her iş için **o işe özel bir teklif metni**, fiyat ve süre önerir.
+
+1. https://openrouter.ai/keys adresinden bir anahtar oluştur (`sk-or-...`). Ücretsiz modeller için kart gerekmez.
+2. Repo → **Settings → Secrets and variables → Actions → New repository secret**
+   - Name: `OPENROUTER_API_KEY`
+   - Secret: anahtarın
+3. Bitti. Anahtar yoksa bot anahtar kelime filtresiyle çalışmaya devam eder.
+
+Model listesi, en düşük puan ve profil metni `ayarlar.json` dosyasındaki `ai` bölümünde. Bir model hata verirse ya da limit dolarsa bot sıradaki modele geçer. Ücretsiz modellerin günlük istek sınırı var. Bot her taramada en fazla 1 istek atar, o da sadece yeni iş varsa.
+
 ## Telegram bildirimi (isteğe bağlı)
 
 Web sayfası tek başına yeterli. İstersen ayrıca Telegram bildirimi de açabilirsin:

@@ -41,6 +41,10 @@
   .facts{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;margin-bottom:6px}
   .facts b{color:var(--accent)}
   .ozet{color:#c3ccd7;font-size:13.5px;margin:6px 0 10px}
+  .ai{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.3);border-radius:8px;padding:8px 10px;margin:8px 0;font-size:13.5px}
+  .puan{font-weight:800;font-size:15px;border-radius:6px;padding:1px 8px;color:#06210f;background:var(--accent)}
+  .puan.orta{background:var(--warn)}
+  .ai .oneri{color:var(--muted)}
   details{margin-top:8px}
   summary{cursor:pointer;color:var(--accent2);font-size:13.5px;user-select:none}
   pre{white-space:pre-wrap;word-wrap:break-word;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:13px/1.5 ui-monospace,Consolas,monospace;margin:8px 0}
@@ -65,6 +69,7 @@
       <button class="chip" data-site="BuiltByBit">BuiltByBit</button>
       <button class="chip" data-site="R10">R10</button>
       <input type="search" id="ara" placeholder="Ara: python, minecraft, flutter…">
+      <button class="chip" id="sirala" title="AI puanına göre sırala">⭐ Puana göre</button>
       <button class="btn" id="bildirim" title="Sayfa açıkken yeni iş gelince tarayıcı bildirimi">🔔 Bildirim</button>
     </div>
   </div>
@@ -85,7 +90,7 @@ const hafiza = {
   set(k,v){ try { localStorage.setItem(k,v); } catch(e){ this._m[k] = v; } }
 };
 
-let veri = {isler: []}, filtreSite = "", arama = "", bilinen = null;
+let veri = {isler: []}, filtreSite = "", arama = "", bilinen = null, puanSira = false;
 const sonZiyaret = Number(hafiza.get("sonZiyaret") || 0);
 hafiza.set("sonZiyaret", Math.floor(Date.now()/1000));
 
@@ -99,9 +104,10 @@ function once(ts){
 
 function ciz(){
   const q = arama.toLowerCase();
-  const isler = veri.isler.filter(i =>
+  let isler = veri.isler.filter(i =>
     (!filtreSite || i.site === filtreSite) &&
     (!q || (i.baslik + " " + (i.ozet||"") + " " + i.kategori).toLowerCase().includes(q)));
+  if (puanSira) isler = [...isler].sort((a, b) => (b.ai?.puan ?? -1) - (a.ai?.puan ?? -1));
 
   const son = veri.son_tarama;
   const eski = son && (Date.now()/1000 - son) > 45*60;
@@ -129,9 +135,14 @@ function ciz(){
         ${i.butce && i.butce !== "-" ? `<span>💰 <b>${esc(i.butce)}</b></span>` : ""}
         ${i.teklif ? `<span>👥 ${esc(i.teklif)}</span>` : ""}
       </div>
+      ${i.ai ? `<div class="ai">
+        <span class="puan ${i.ai.puan < 8 ? "orta" : ""}">${esc(i.ai.puan)}/10</span>
+        <span>🤖 ${esc(i.ai.neden)}</span>
+        ${i.ai.fiyat ? `<span class="oneri">· öneri: <b>${esc(i.ai.fiyat)}</b>${i.ai.sure ? ", " + esc(i.ai.sure) : ""}</span>` : ""}
+      </div>` : ""}
       ${i.ozet ? `<div class="ozet">${esc(i.ozet)}${i.ozet.length >= 299 ? "…" : ""}</div>` : ""}
       <details>
-        <summary>✍️ Hazır teklif metni</summary>
+        <summary>✍️ ${i.ai ? "AI'ın yazdığı teklif" : "Hazır teklif metni"}</summary>
         <pre id="t${n}">${esc(i.teklif_metni)}</pre>
       </details>
       <div class="actions">
@@ -166,8 +177,9 @@ async function yukle(){
   ciz();
 }
 
-document.querySelectorAll(".chip").forEach(b => b.onclick = () => {
-  document.querySelectorAll(".chip").forEach(x => x.classList.remove("on"));
+$("#sirala").onclick = () => { puanSira = !puanSira; $("#sirala").classList.toggle("on", puanSira); ciz(); };
+document.querySelectorAll(".chip[data-site]").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".chip[data-site]").forEach(x => x.classList.remove("on"));
   b.classList.add("on"); filtreSite = b.dataset.site; ciz();
 });
 $("#ara").oninput = e => { arama = e.target.value; ciz(); };
