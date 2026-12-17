@@ -1,4 +1,150 @@
 {
- "isler": [],
- "son_tarama": 1797503936
+ "isler": [
+  {
+   "site": "R10",
+   "baslik": "Web Sitemizi iOS Uygulamasına Dönüştürecek Yazılımcı Arıyoruz",
+   "link": "https://www.r10.net/showthread.php?t=4952678",
+   "butce": "-",
+   "teklif": "",
+   "ozet": "",
+   "kategori": "r10",
+   "bulundu": 1797514404,
+   "teklif_metni": "Merhaba, ilanınızı gördüm. DEÜ BÖTE öğrencisiyim; Python otomasyon/bot, Flutter-React Native Android uygulamaları ve web siteleri yapıyorum. Detayları paylaşırsanız aynı gün net fiyat ve süre veririm, teslimden önce çalışır hâlini gösteririm. Örnek iş: https://github.com/Cyraennn/klan-sistemi"
+  },
+  {
+   "site": "R10",
+   "baslik": "website yaptırılacaktır (Kaporta boya sanayi için)",
+   "link": "https://www.r10.net/showthread.php?t=4948384",
+   "butce": "-",
+   "teklif": "",
+   "ozet": "",
+   "kategori": "r10",
+   "bulundu": 1797514404,
+   "teklif_metni": "Merhaba, ilanınızı gördüm. DEÜ BÖTE öğrencisiyim; Python otomasyon/bot, Flutter-React Native Android uygulamaları ve web siteleri yapıyorum. Detayları paylaşırsanız aynı gün net fiyat ve süre veririm, teslimden önce çalışır hâlini gösteririm. Örnek iş: https://github.com/Cyraennn/klan-sistemi"
+  },
+  {
+   "site": "R10",
+   "baslik": "Web sitesi ve SEO çalışması yaptırılacaktır.",
+   "link": "https://www.r10.net/showthread.php?t=4938547",
+   "butce": "-",
+   "teklif": "",
+   "ozet": "",
+   "kategori": "r10",
+   "bulundu": 1797514404,
+   "teklif_metni": "Merhaba, ilanınızı gördüm. DEÜ BÖTE öğrencisiyim; Python otomasyon/bot, Flutter-React Native Android uygulamaları ve web siteleri yapıyorum. Detayları paylaşırsanız aynı gün net fiyat ve süre veririm, teslimden önce çalışır hâlini gösteririm. Örnek iş: https://github.com/Cyraennn/klan-sistemi"
+  },
+  {
+   "site": "R10",
+   "baslik": "otomasyon yaptırılacak",
+   "link": "https://www.r10.net/showthread.php?t=4946083",
+   "butce": "-",
+   "teklif": "",
+   "ozet": "",
+   "kategori": "r10",
+   "bulundu": 1797514404,
+   "teklif_metni": "Merhaba, ilanınızı gördüm. DEÜ BÖTE öğrencisiyim; Python otomasyon/bot, Flutter-React Native Android uygulamaları ve web siteleri yapıyorum. Detayları paylaşırsanız aynı gün net fiyat ve süre veririm, teslimden önce çalışır hâlini gösteririm. Örnek iş: https://github.com/Cyraennn/klan-sistemi"
+  },
+  {
+   "site": "R10",
+   "baslik": "Oyun uygulaması",
+   "link": "https://www.r10.net/showthread.php?t=4954087",
+   "butce": "-",
+   "teklif": "",
+   "ozet": "",
+   "kategori": "r10",
+   "bulundu": 1797514404,
+   "teklif_metni": "Merhaba, ilanınızı gördüm. DEÜ BÖTE öğrencisiyim; Python otomasyon/bot, Flutter-React Native Android uygulamaları ve web siteleri yapıyorum. Detayları paylaşırsanız aynı gün net fiyat ve süre veririm, teslimden önce çalışır hâlini gösteririm. Örnek iş: https://github.com/Cyraennn/klan-sistemi"
+  },
+  {
+   "site": "R10",
+   "baslik": "Mobil Uyumlu Öğrenci Koçu Paneli Yaptırılacaktır",
+   "link": "https://www.r10.net/showthread.php?t=4845375",
+   "butce": "-",
+   "teklif": "",
+   "ozet": "",
+   "kategori": "r10",
+   "ai": {
+    "model": "z-ai/glm-5.3:free",
+    "puan": 7,
+    "neden": "Mobil uyumlu web panel FastAPI + HTML/CSS/JS ile geliştirilebilir.",
+    "fiyat": "8.000 TL",
+    "sure": "10 gün"
+   },
+   "bulundu": 1797514404,
+   "teklif_metni": "Merhaba, öğrenci koçu panelinizi mobil uyumlu bir web uygulaması olarak geliştirebilirim. FastAPI ile güvenli bir arka uç, HTML/CSS/JS ile telefondan ve bilgisayardan sorunsuz çalışan bir arayüz kurarım; öğrenci kayıtları, ders programı, not takibi ve raporlama gibi modülleri isteğinize göre eklerim. Çalışmalarıma https://github.com/Cyraennn/klan-sistemi adresinden ulaşabilirsiniz. Teslimden önce paneli canlı demo olarak gösterip eksikleri birlikte tamamlarız. Panelde hangi kullanıcı rolleri (koç, öğrenci, veli) ve hangi özellikler bulunmalı?"
+  },
+  {
+   "site": "R10",
+   "baslik": "Bir siteden veri cekme botu yaptirilacaktir.",
+   "link": "https://www.r10.net/showthread.php?t=4949579",
+   "butce": "-",
+   "teklif": "",
+   "ozet": "",
+   "kategori": "r10",
+   "ai": {
+    "model": "z-ai/glm-5.3:free",
+    "puan": 7,
+    "neden": "Web scraping ana yeteneklerinden; kişisel veri içermeyen çekimler uygun.",
+    "fiyat": "2.000 TL",
+    "sure": "3 gün"
+   },
+   "bulundu": 1797514404,
+   "teklif_metni": "Merhaba, siteden veri çeken botu Python ile yazabilirim. Sayfaları requests/BeautifulSoup ile tarar, dinamik içerik varsa Selenium ile çözerim; verileri Excel/CSV olarak veya doğrudan veritabanınıza kaydederim. Botu istediğiniz aralıkla (örneğin günde bir kez) otomatik çalışacak şekilde ayarlayıp kurarım. Çalışmalarıma https://github.com/Cyraennn/klan-sistemi adresinden ulaşabilirsiniz. Teslimden önce botu gerçek sitede çalıştırıp örnek çıktıyı size demo olarak gösteririm. Hangi siteden, hangi verilerin ne sıklıkla çekilmesini istiyorsunuz?"
+  },
+  {
+   "site": "R10",
+   "baslik": "Sitem DHL Kargo API Entegrasyonu Nasıl Yapılır",
+   "link": "https://www.r10.net/showthread.php?t=4950672",
+   "butce": "-",
+   "teklif": "",
+   "ozet": "",
+   "kategori": "r10",
+   "ai": {
+    "model": "z-ai/glm-5.3:free",
+    "puan": 7,
+    "neden": "API entegrasyonu doğrudan yetenek alanı, net ve yapılabilir bir iş.",
+    "fiyat": "4.000 TL",
+    "sure": "5 gün"
+   },
+   "bulundu": 1797514404,
+   "teklif_metni": "Merhaba, sitenize DHL kargo API entegrasyonunu DHL'in resmi API servisleri üzerinden yapabilirim. Gönderi oluşturma, takip numarası üretme ve kargo durumunun sitenizde otomatik görünmesi gibi adımları sisteminize bağlarım; kodlamayı Python/FastAPI ile ya da sitenizin mevcut altyapısına uygun şekilde yaparım. Çalışmalarıma https://github.com/Cyraennn/klan-sistemi adresinden ulaşabilirsiniz. Teslimden önce test ortamında canlı demo gösterip entegrasyonun gerçek gönderilerle çalıştığını birlikte doğrularız. Siteniz hangi altyapıyı kullanıyor ve tam olarak hangi işlemler (gönderi oluşturma, takip, fiyat sorgulama) gerekiyor?"
+  },
+  {
+   "site": "R10",
+   "baslik": "Web sitesi ihtiyacı | Orman ürünleri sektörü",
+   "link": "https://www.r10.net/showthread.php?t=4952055",
+   "butce": "-",
+   "teklif": "",
+   "ozet": "",
+   "kategori": "r10",
+   "ai": {
+    "model": "z-ai/glm-5.3:free",
+    "puan": 8,
+    "neden": "Sektörel tanıtım sitesi HTML/CSS/JS ile rahatça yapılabilir.",
+    "fiyat": "7.000 TL",
+    "sure": "7 gün"
+   },
+   "bulundu": 1797514404,
+   "teklif_metni": "Merhaba, orman ürünleri sektörünüz için modern, hızlı ve mobil uyumlu bir kurumsal tanıtım sitesi kodlayabilirim. Ana sayfa, hakkımızda, ürün kategorileri, ürün detay sayfaları ve iletişim formu gibi bölümleri SEO dostu yapıda hazırlarım; dilerseniz ürünleri kendinizin ekleyip güncelleyebileceği basit bir yönetim paneli de kurarım. Örnek çalışmama https://github.com/Cyraennn/klan-sistemi adresinden bakabilirsiniz. Teslimden önce siteyi canlı demo olarak gösterip revizyonları birlikte tamamlarım. Sitede hangi sayfalar olmasını istiyorsunuz ve ürün/içerik bilgileri hazır mı?"
+  },
+  {
+   "site": "R10",
+   "baslik": "telagram bot yaptirilicak",
+   "link": "https://www.r10.net/showthread.php?t=4952546",
+   "butce": "-",
+   "teklif": "",
+   "ozet": "",
+   "kategori": "r10",
+   "ai": {
+    "model": "z-ai/glm-5.3:free",
+    "puan": 9,
+    "neden": "Python ile Telegram botu tam uzmanlık alanı, birebir uygun.",
+    "fiyat": "2.500 TL",
+    "sure": "4 gün"
+   },
+   "bulundu": 1797514404,
+   "teklif_metni": "Merhaba, Telegram botunuzu Python ile geliştirebilirim. python-telegram-bot kütüphanesiyle komut menüleri, grup ve özel mesaj yönetimi, API'den veri çekme, otomatik bildirim ve yönetici komutları gibi özellikleri eklerim; botu VPS veya ücretsiz bir platformda sürekli çalışacak şekilde kurarım. Çalışmalarıma https://github.com/Cyraennn/klan-sistemi adresinden ulaşabilirsiniz. Teslimden önce bota canlı erişim verip sizinle birlikte test ederiz, eksik özellikleri tamamlarım. Botun tam olarak ne yapmasını istiyorsunuz; hangi komutlar ve otomatik görevler bulunmalı?"
+  }
+ ],
+ "son_tarama": 1797514404
 }
