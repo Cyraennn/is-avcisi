@@ -420,6 +420,20 @@ def main():
     if not ayar:
         log("ayarlar.json okunamadi")
         sys.exit(1)
+    if os.environ.get("AI_TEST") == "true":
+        ornek = [{"site": "Freelancer", "baslik": "Python script to scrape product prices into Google Sheets",
+                  "butce": "USD 100-250", "teklif": "4 teklif", "ozet": "", "kategori": "python", "link": "test",
+                  "aciklama": "I need a Python script that scrapes prices from 3 e-commerce sites daily and writes them to a Google Sheet.",
+                  "yetenekler": "Python, Web Scraping"},
+                 {"site": "Freelancer", "baslik": "iOS SwiftUI fitness app", "butce": "USD 500-1000",
+                  "teklif": "10 teklif", "ozet": "", "kategori": "mobil", "link": "test2",
+                  "aciklama": "Native iOS app in SwiftUI with HealthKit.", "yetenekler": "iPhone, Swift"}]
+        sonuc = ai_degerlendir(ornek, ayar)
+        for x in sonuc:
+            log("TEST SONUC:", x["baslik"], "->", json.dumps(x.get("ai"), ensure_ascii=False))
+            log("TEST TEKLIF:", x.get("ai_teklif", "(yok)"))
+        log("AI_TEST bitti (durum dosyalari degismedi).")
+        return
     gorulen = yukle_json(GORULEN_DOSYASI, {})
     ilk_calisma = not gorulen.get("_baslatildi")
 
