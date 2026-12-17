@@ -172,6 +172,7 @@ def freelancer(ayar, gorulen):
                 continue
             c = p.get("currency") or {}
             bulunan.append({
+                "_id": pid,
                 "site": "Freelancer",
                 "baslik": p.get("title", ""),
                 "link": "https://www.freelancer.com/projects/" + p.get("seo_url", pid),
@@ -222,6 +223,7 @@ def builtbybit(ayar, gorulen):
                 continue
             cevap = it.select_one(".structItem-cell--meta dd")
             bulunan.append({
+                "_id": tid,
                 "site": "BuiltByBit",
                 "baslik": baslik,
                 "link": "https://builtbybit.com/threads/" + m.group(1) + "/",
@@ -258,6 +260,7 @@ def r10(ayar, gorulen):
             if "kural" in baslik.lower() or not uygun_mu(baslik, ayar):
                 continue
             bulunan.append({
+                "_id": tid,
                 "site": "R10",
                 "baslik": baslik,
                 "link": "https://www.r10.net/showthread.php?t=" + tid[3:],
@@ -305,7 +308,7 @@ def ai_degerlendir(isler, ayar):
     a = ayar.get("ai", {})
     anahtar = os.environ.get("OPENROUTER_API_KEY")
     if not isler or not a.get("acik") or not anahtar:
-        return isler
+        return isler, []
     secilen = isler[:a.get("tek_seferde_en_fazla_is", 8)]
     kalan = isler[len(secilen):]
     ilanlar = json.dumps([{
@@ -349,9 +352,11 @@ def ai_degerlendir(isler, ayar):
                 is_["ai_teklif"] = s_["teklif"].strip()
             tutulan.append(is_)
         tutulan.sort(key=lambda x: -x["ai"]["puan"])
-        return tutulan + kalan
-    log("AI kullanilamadi, anahtar kelime filtresiyle devam ediliyor.")
-    return isler
+        if kalan:
+            log(f"{len(kalan)} ilan bir sonraki taramaya birakildi (AI limiti).")
+        return tutulan, kalan
+    log("AI kullanilamadi; ilanlar bir sonraki taramada tekrar denenecek.")
+    return [], isler
 
 
 # ---------------------------------------------------------------- telegram
@@ -372,7 +377,7 @@ def web_listesine_ekle(isler, portfoy):
     for is_ in isler:
         if is_["link"] in mevcut:
             continue
-        kayit = {k: v for k, v in is_.items() if k not in ("aciklama", "ai_teklif")}
+        kayit = {k: v for k, v in is_.items() if k not in ("aciklama", "ai_teklif", "_id")}
         kayit["bulundu"] = simdi
         kayit["teklif_metni"] = teklif_metni(is_, portfoy)
         veri["isler"].insert(0, kayit)
@@ -428,7 +433,7 @@ def main():
                  {"site": "Freelancer", "baslik": "iOS SwiftUI fitness app", "butce": "USD 500-1000",
                   "teklif": "10 teklif", "ozet": "", "kategori": "mobil", "link": "test2",
                   "aciklama": "Native iOS app in SwiftUI with HealthKit.", "yetenekler": "iPhone, Swift"}]
-        sonuc = ai_degerlendir(ornek, ayar)
+        sonuc, _ = ai_degerlendir(ornek, ayar)
         for x in sonuc:
             log("TEST SONUC:", x["baslik"], "->", json.dumps(x.get("ai"), ensure_ascii=False))
             log("TEST TEKLIF:", x.get("ai_teklif", "(yok)"))
@@ -446,7 +451,10 @@ def main():
         tum_isler += isler
         tum_yeni += yeni
 
-    tum_isler = ai_degerlendir(tum_isler, ayar)
+    tum_isler, bekleyen = ai_degerlendir(tum_isler, ayar)
+    # AI'in degerlendiremedigi ilanlar "gorulmedi" kalsin, sonraki taramada tekrar denensin
+    bekleyen_idler = {x["_id"] for x in bekleyen}
+    tum_yeni = [i for i in tum_yeni if i not in bekleyen_idler]
 
     # web sayfasi: uygun isler her zaman listeye eklenir (ilk calismada da)
     web_listesine_ekle(tum_isler, ayar["portfoy"])
