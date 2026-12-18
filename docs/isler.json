@@ -2,6 +2,24 @@
  "isler": [
   {
    "site": "R10",
+   "baslik": "Kurumsal web sitesi yaptıracağım.",
+   "link": "https://www.r10.net/showthread.php?t=4955465",
+   "butce": "-",
+   "teklif": "",
+   "ozet": "",
+   "kategori": "r10",
+   "ai": {
+    "model": "z-ai/glm-5.3:free",
+    "puan": 6,
+    "neden": "Kurumsal site HTML/CSS/JS becerileriyle birebir uyumlu, ancak ilan detaysız ve bütçe belirtilmemiş.",
+    "fiyat": "3.500 TL",
+    "sure": "7 gün"
+   },
+   "bulundu": 1797619736,
+   "teklif_metni": "Merhaba! Kurumsal web sitenizi modern, tamamen responsive (mobil uyumlu) HTML/CSS/JS ile geliştirebilirim. Ana sayfa, hakkımızda, hizmetler ve iletişim gibi bölümleri SEO uyumlu ve hızlı olacak şekilde kodlarım; iletişim formu ve harita gibi özellikleri de entegre edebilirim. Önce tasarım önizlemesi, sonra geliştirme aşaması şeklinde ilerlerim ve teslim etmeden önce canlı demo üzerinden birlikte kontrol ederiz. Daha önce yaptığım işlerden bazılarını şurada inceleyebilirsiniz: https://github.com/Cyraennn/klan-sistemi. Sitede hangi sayfaların olması gerektiğini ve içeriklerin (yazı, logo, fotoğraf) hazır olup olmadığını öğrenebilir miyim?"
+  },
+  {
+   "site": "R10",
    "baslik": "Mobil Uyumlu Öğrenci Koçu Paneli Yaptırılacaktır",
    "link": "https://www.r10.net/showthread.php?t=4845375",
    "butce": "-",
@@ -91,5 +109,5 @@
    "teklif_metni": "Merhaba, Telegram botunuzu Python ile geliştirebilirim. python-telegram-bot kütüphanesiyle komut menüleri, grup ve özel mesaj yönetimi, API'den veri çekme, otomatik bildirim ve yönetici komutları gibi özellikleri eklerim; botu VPS veya ücretsiz bir platformda sürekli çalışacak şekilde kurarım. Çalışmalarıma https://github.com/Cyraennn/klan-sistemi adresinden ulaşabilirsiniz. Teslimden önce bota canlı erişim verip sizinle birlikte test ederiz, eksik özellikleri tamamlarım. Botun tam olarak ne yapmasını istiyorsunuz; hangi komutlar ve otomatik görevler bulunmalı?"
   }
  ],
- "son_tarama": 1797602712
+ "son_tarama": 1797619736
 }
