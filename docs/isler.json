@@ -2,6 +2,60 @@
  "isler": [
   {
    "site": "R10",
+   "baslik": "Uygulama yayınlama",
+   "link": "https://www.r10.net/showthread.php?t=4956320",
+   "butce": "-",
+   "teklif": "",
+   "ozet": "",
+   "kategori": "r10",
+   "ai": {
+    "model": "openrouter/free",
+    "puan": 6,
+    "neden": "Uygulama yayınlama i̇çin Android ya da web tabanlı bir uygulama oluşturup yayınlayabilir.",
+    "fiyat": "USD 150",
+    "sure": "5 gun"
+   },
+   "bulundu": 1797712256,
+   "teklif_metni": "Uygulama yayınlama i̇çin önce hedef platforma göre bir Android (Flutter) veya web (React) uygulaması geliştirip, gerekli API entegrasyonlarını tamamlayacağım. Daha sonra Play Store ya da ilgili web sunucunda uygulama paketini hazırlayıp, yayınlama adımlarını adım adım açıklayacağım. Portföyümdeki örnek projelerden benzer bir uygulama gösterebilir, ayrıca bir demo versiyonu da sunabilirim. Uygulamanın kullanıcı arayüzü ve fonksiyonları i̇yi dengeleyerek, kullanıcılarla etkileşimli bir deneyim sağlayacaktır."
+  },
+  {
+   "site": "R10",
+   "baslik": "Basit bir otomasyon yaptırılıcak",
+   "link": "https://www.r10.net/showthread.php?t=4947266",
+   "butce": "-",
+   "teklif": "",
+   "ozet": "",
+   "kategori": "r10",
+   "ai": {
+    "model": "openrouter/free",
+    "puan": 7,
+    "neden": "Basit bir otomasyon i̇çin Python ile web scraping ya da dosya işleme scripti hazırlayabilirim.",
+    "fiyat": "USD 120",
+    "sure": "3 gun"
+   },
+   "bulundu": 1797712256,
+   "teklif_metni": "Otomasyon i̇çin önce i̇htiyacınızın temel i̇şlevlerini belirleyeceğim, ardından Python’da web scraping, dosya düzenleme ya da veri toplama scripti yazarım. Scripti cron job veya Task Scheduler ile otomatik çalıştırabileceğim ve sonuçları size bildireceğim. Portföyümdeki otomatikleştirme örnekleri ve ilgili kodları paylaşabilir, ayrıca bir demo çalıştırma ortamı sunabilirim. Gerekirse kullanıcı arayüzlü bir arayüz (Flask) ekleyerek web üzerinden de kontrol edilebilir kılabilirim ve ihtiyacınıza göre özelleştirme yapacağım."
+  },
+  {
+   "site": "R10",
+   "baslik": "Emülatör İçerisinde Uygulama Kurulup Özel Bot Yazdırılacaktır Sanal Sunucuda.",
+   "link": "https://www.r10.net/showthread.php?t=4942714",
+   "butce": "-",
+   "teklif": "",
+   "ozet": "",
+   "kategori": "r10",
+   "ai": {
+    "model": "openrouter/free",
+    "puan": 8,
+    "neden": "Emülatörde Android uygulama kurulup Python tabanlı özel bot yazma i̇htiyacı tamamen uyarın.",
+    "fiyat": "USD 250",
+    "sure": "5 gun"
+   },
+   "bulundu": 1797712256,
+   "teklif_metni": "İlk adımda Android emulatorı kurup, istediğiniz uygulamanın APK dosyasını içine yerleştirileceğini sağlayacağım. Daha sonra bir VPS sunucusunda Python ile Telegram/Discord botu geliştirip, botun emülatör üzerindeki uygulama ile etkileşimini sağlayacak API'leri entegre edeceğim. Portföyümde benzer bot projeleri ve örnek kodları bulabilirsiniz, ayrıca bir demo ortamı sunabilirim. Uygulama kurulumundan bot ayarlarımıza kadar tam kapsamlı adım adım rehber sunacağım ve gereken dosyaları paylaşacağım."
+  },
+  {
+   "site": "R10",
    "baslik": "Kurumsal web sitesi yaptıracağım.",
    "link": "https://www.r10.net/showthread.php?t=4955465",
    "butce": "-",
@@ -109,5 +163,5 @@
    "teklif_metni": "Merhaba, Telegram botunuzu Python ile geliştirebilirim. python-telegram-bot kütüphanesiyle komut menüleri, grup ve özel mesaj yönetimi, API'den veri çekme, otomatik bildirim ve yönetici komutları gibi özellikleri eklerim; botu VPS veya ücretsiz bir platformda sürekli çalışacak şekilde kurarım. Çalışmalarıma https://github.com/Cyraennn/klan-sistemi adresinden ulaşabilirsiniz. Teslimden önce bota canlı erişim verip sizinle birlikte test ederiz, eksik özellikleri tamamlarım. Botun tam olarak ne yapmasını istiyorsunuz; hangi komutlar ve otomatik görevler bulunmalı?"
   }
  ],
- "son_tarama": 1797701704
+ "son_tarama": 1797712256
 }
