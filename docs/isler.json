@@ -2,6 +2,24 @@
  "isler": [
   {
    "site": "R10",
+   "baslik": "Yazılım Geliştirici / Sosyal Medya Otomasyon Uzmanı Aranıyor (Ankara)",
+   "link": "https://www.r10.net/showthread.php?t=4837888",
+   "butce": "-",
+   "teklif": "",
+   "ozet": "",
+   "kategori": "r10",
+   "ai": {
+    "model": "openrouter/free",
+    "puan": 7,
+    "neden": "Freelancerın Python, FastAPI ve API entegrasyon becerileri ile yazılım geliştirme ve otomasyon projelerine uygunluğu yüksek.",
+    "fiyat": "TRY 180",
+    "sure": "5 gun"
+   },
+   "bulundu": 1797722820,
+   "teklif_metni": "Sezai Kumru, Python ve FastAPI ile otomasyon, web verisi ve API entegrasyonu konularında derin bilgi sahibi. Proje ihtiyaçlarına göre özelleştirilmiş Python scriptleri, FastAPI tabanlı arka uçlar veya ihtiyacınıza uygun React Native ile Android uygulamalar geliştirebilir. Portföydeki https://github.com/Cyraennn/klan-sistemi projesi, karmaşık sistem entegrasyon ve otomasyon yeteneklerini gösterir. Ön teslim öncesi demo sunarak, işinizin her aşamasında transparanlık sağlayıp beklenenden önce düzeltme fırsatı sunar. Projenin detayları, zaman çizelgesi ve beklentileriniz hakkında kısa bir görüşme yapabilir miyiz?"
+  },
+  {
+   "site": "R10",
    "baslik": "Uygulama yayınlama",
    "link": "https://www.r10.net/showthread.php?t=4956320",
    "butce": "-",
@@ -163,5 +181,5 @@
    "teklif_metni": "Merhaba, Telegram botunuzu Python ile geliştirebilirim. python-telegram-bot kütüphanesiyle komut menüleri, grup ve özel mesaj yönetimi, API'den veri çekme, otomatik bildirim ve yönetici komutları gibi özellikleri eklerim; botu VPS veya ücretsiz bir platformda sürekli çalışacak şekilde kurarım. Çalışmalarıma https://github.com/Cyraennn/klan-sistemi adresinden ulaşabilirsiniz. Teslimden önce bota canlı erişim verip sizinle birlikte test ederiz, eksik özellikleri tamamlarım. Botun tam olarak ne yapmasını istiyorsunuz; hangi komutlar ve otomatik görevler bulunmalı?"
   }
  ],
- "son_tarama": 1797712256
+ "son_tarama": 1797722820
 }
