@@ -2,6 +2,60 @@
  "isler": [
   {
    "site": "R10",
+   "baslik": "[Hizmet Alımı] Kapsamlı Web Sitesi Testleri Yaptırılacaktır",
+   "link": "https://www.r10.net/showthread.php?t=4957389",
+   "butce": "-",
+   "teklif": "",
+   "ozet": "",
+   "kategori": "r10",
+   "ai": {
+    "model": "openrouter/free",
+    "puan": 7,
+    "neden": "Web sitesi testleri için otomatik ve manuel testleri yazabilir, API kontrolü de yapabileceği için uygun.",
+    "fiyat": "USD 150",
+    "sure": "7 gun"
+   },
+   "bulundu": 1797873033,
+   "teklif_metni": "Merhaba, web sitesi testleri için kapsamlı otomatik ve manuel testler gerçekleştirebilirim. Python ile Selenium ve Playwright kullanarak sayfa yüklenme süresi, işlevsellik ve hatalar gibi faktörleri test edip rapor hazırlayacağım. Ayrıca API uç noktalarını istek/cevap kontrolleriyle doğrulayabilirim. Portföyümde test örnekleri ve ilgili kodları görebilirsiniz: https://github.com/Cyraennn/klan-sistemi. Demo ortamını sunarak, test sonuçlarını ve raporları teslimden önce paylaşacağım. Bu hizmeti 7 iş günü içinde tamamlayıp, fiyatı USD 150 olarak settlement edebilirim. Hizmeti almak ister misiniz?"
+  },
+  {
+   "site": "R10",
+   "baslik": "SATIŞ: İşletmenize Özel Web Sitesi – 4.000 TL | Ücretsiz Önizleme",
+   "link": "https://www.r10.net/showthread.php?t=4957360",
+   "butce": "-",
+   "teklif": "",
+   "ozet": "",
+   "kategori": "r10",
+   "ai": {
+    "model": "openrouter/free",
+    "puan": 8,
+    "neden": "Özel web sitesi tasarım ve geliştirme konusunda deneyimli olduğu ve ilgili projeler gösterebileceği için uygun.",
+    "fiyat": "USD 500",
+    "sure": "10 gun"
+   },
+   "bulundu": 1797873033,
+   "teklif_metni": "Merhaba, işletmenize özel bir web sitesi tasarlayıp geliştirme konusunda yardımcı olabilirim. HTML, CSS ve JavaScript kullanarak responsif ve kullanıcı dostu bir arayüz oluşturur, aynı zamanda React/Flutter gibi modern ramalarla da çalışabilirim. Portföyümde çeşitli web projeleri ve kaynak kodları bulabilirsiniz: https://github.com/Cyraennn/klan-sistemi. Ücretsiz önizleme aşamasında site ihtiyaçlarınızı netleştirip, taslak ve fonksiyon prototipini sunacağım. Demo versiyonunu teslimden önce paylaşıp, geri bildiriminizi alacağım. Bu proje için 10 iş günü içinde tamamlayıp, fiyatı USD 500 olarak settlement edebilirim. Hizmeti almak ister misiniz?"
+  },
+  {
+   "site": "R10",
+   "baslik": "Android Uygulamayı Bilgisayarda Çalıştırana 100 Dolar",
+   "link": "https://www.r10.net/showthread.php?t=4957293",
+   "butce": "-",
+   "teklif": "",
+   "ozet": "",
+   "kategori": "r10",
+   "ai": {
+    "model": "openrouter/free",
+    "puan": 8,
+    "neden": "Android uygulama geliştirebilir ve PC'de emülatör üzerinden çalıştırabileceği için işe uygun.",
+    "fiyat": "USD 100",
+    "sure": "5 gun"
+   },
+   "bulundu": 1797873033,
+   "teklif_metni": "Merhaba, Android tabanlı bir uygulama geliştirebilir ve bilgisayarda çalıştırabileceğini söylüyorum. Flutter kullanarak native bir arayüz oluşturup, Android Studio veya emülatör üzerinden PC'de sorunsuz çalıştıracağım. Portföyümde benzer bir proje örnek bulacaksınız: https://github.com/Cyraennn/klan-sistemi. Demo sürümünü teslimden önce paylaşıp, ihtiyacınıza göre ekstra ayarlar yapabiliriz. Bu işi 5 iş günü içinde tamamlayacağım. Ödeme USD 100 olarak settlement edilebilir ve çalışma süresi 5 iş günü olacaktır. Hizmeti almak ister misiniz?"
+  },
+  {
+   "site": "R10",
    "baslik": "Yazılım Geliştirici / Sosyal Medya Otomasyon Uzmanı Aranıyor (Ankara)",
    "link": "https://www.r10.net/showthread.php?t=4837888",
    "butce": "-",
@@ -181,5 +235,5 @@
    "teklif_metni": "Merhaba, Telegram botunuzu Python ile geliştirebilirim. python-telegram-bot kütüphanesiyle komut menüleri, grup ve özel mesaj yönetimi, API'den veri çekme, otomatik bildirim ve yönetici komutları gibi özellikleri eklerim; botu VPS veya ücretsiz bir platformda sürekli çalışacak şekilde kurarım. Çalışmalarıma https://github.com/Cyraennn/klan-sistemi adresinden ulaşabilirsiniz. Teslimden önce bota canlı erişim verip sizinle birlikte test ederiz, eksik özellikleri tamamlarım. Botun tam olarak ne yapmasını istiyorsunuz; hangi komutlar ve otomatik görevler bulunmalı?"
   }
  ],
- "son_tarama": 1797837964
+ "son_tarama": 1797873033
 }
