@@ -2,6 +2,24 @@
  "isler": [
   {
    "site": "R10",
+   "baslik": "Getirio uygulamamız için Mikro Jump ERP entegrasyonu geliştirmek istiyoruz.",
+   "link": "https://www.r10.net/showthread.php?t=4957857",
+   "butce": "-",
+   "teklif": "",
+   "ozet": "",
+   "kategori": "r10",
+   "ai": {
+    "model": "openrouter/free",
+    "puan": 7,
+    "neden": "Python ve API entegrasyonu becerileriyle Mikro Jump ERP entegrasyonu projesine uygunum.",
+    "fiyat": "USD 200",
+    "sure": "5 gun"
+   },
+   "bulundu": 1797896477,
+   "teklif_metni": "Mikro Jump ERP sistemine Python FastAPI ve API entegrasyonu ile bağlanarak, veri akışını otomatikleştireceğim. https://github.com/Cyraennn/klan-sistemi portföyümde benzer otomasyon ve entegrasyon projelerimi bulabilirsiniz. İhtiyacın olduğu endpoint ve veri formatını paylaşırsan, bunu güvenilir bir şekilde uygulayıp ön teslim öncesi demo sunarak sonuçları gösteririm ve bana örnek bir istek yapısı gösteririm. Bu projeye başlamadan önce hangi iş akışını otomatikleştirmek istediğini ve veri şemasını paylaşır misiniz?"
+  },
+  {
+   "site": "R10",
    "baslik": "[Hizmet Alımı] Kapsamlı Web Sitesi Testleri Yaptırılacaktır",
    "link": "https://www.r10.net/showthread.php?t=4957389",
    "butce": "-",
@@ -235,5 +253,5 @@
    "teklif_metni": "Merhaba, Telegram botunuzu Python ile geliştirebilirim. python-telegram-bot kütüphanesiyle komut menüleri, grup ve özel mesaj yönetimi, API'den veri çekme, otomatik bildirim ve yönetici komutları gibi özellikleri eklerim; botu VPS veya ücretsiz bir platformda sürekli çalışacak şekilde kurarım. Çalışmalarıma https://github.com/Cyraennn/klan-sistemi adresinden ulaşabilirsiniz. Teslimden önce bota canlı erişim verip sizinle birlikte test ederiz, eksik özellikleri tamamlarım. Botun tam olarak ne yapmasını istiyorsunuz; hangi komutlar ve otomatik görevler bulunmalı?"
   }
  ],
- "son_tarama": 1797873033
+ "son_tarama": 1797896477
 }
