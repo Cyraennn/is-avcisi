@@ -2,6 +2,24 @@
  "isler": [
   {
    "site": "R10",
+   "baslik": "Yemeksepeti API Entegrasyon",
+   "link": "https://www.r10.net/showthread.php?t=4894453",
+   "butce": "-",
+   "teklif": "",
+   "ozet": "",
+   "kategori": "r10",
+   "ai": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "puan": 8,
+    "neden": "Python ve API entegrasyon becerilerinizle Yemeksepeti entegrasyonu tam uygun, kimlik doğrulama müşteriye aittir.",
+    "fiyat": "TRY 4.000",
+    "sure": "5 gun"
+   },
+   "bulundu": 1797981793,
+   "teklif_metni": "Merhaba, Yemeksepeti API entegrasyonunu Python/FastAPI ile güvenli ve hata toleranslı bir yapıda geliştirebilirim. Sipariş çekme, durum güncelleme ve menü senkronizasyonu gibi akışları modüler hale getirip test edeceğim. Portföy: https://github.com/Cyraennn/klan-sistemi . Teslimden önce canlı demo sunabilirim. API anahtarları ve test ortamı sizde mi hazır?"
+  },
+  {
+   "site": "R10",
    "baslik": "Getirio uygulamamız için Mikro Jump ERP entegrasyonu geliştirmek istiyoruz.",
    "link": "https://www.r10.net/showthread.php?t=4957857",
    "butce": "-",
@@ -253,5 +271,5 @@
    "teklif_metni": "Merhaba, Telegram botunuzu Python ile geliştirebilirim. python-telegram-bot kütüphanesiyle komut menüleri, grup ve özel mesaj yönetimi, API'den veri çekme, otomatik bildirim ve yönetici komutları gibi özellikleri eklerim; botu VPS veya ücretsiz bir platformda sürekli çalışacak şekilde kurarım. Çalışmalarıma https://github.com/Cyraennn/klan-sistemi adresinden ulaşabilirsiniz. Teslimden önce bota canlı erişim verip sizinle birlikte test ederiz, eksik özellikleri tamamlarım. Botun tam olarak ne yapmasını istiyorsunuz; hangi komutlar ve otomatik görevler bulunmalı?"
   }
  ],
- "son_tarama": 1797963729
+ "son_tarama": 1797981793
 }
