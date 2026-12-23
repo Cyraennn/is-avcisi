@@ -49,9 +49,18 @@ def kaydet_json(yol, veri):
 
 # ---------------------------------------------------------------- filtre
 
+_TR = str.maketrans("ıİşŞğĞüÜöÖçÇâÂîÎ", "iissgguuoocCaaii")
+
+
+def tr_sade(metin):
+    """Turkce harfleri sadelestirip kucuk harfe cevirir: "SATIŞ" -> "satis"."""
+    return metin.translate(_TR).lower()
+
+
 def _kelime_var(metin, kelimeler):
+    metin = tr_sade(metin)
     for k in kelimeler:
-        k = k.lower()
+        k = tr_sade(k)
         if len(k) <= 3:  # "api", "bot", "lua" gibi kisa kelimeler tam kelime olarak aransin
             if re.search(r"(?<![a-z0-9])" + re.escape(k) + r"(?![a-z0-9])", metin):
                 return k
@@ -404,6 +413,25 @@ def telegram_gonder(metin):
         return False
 
 
+def ntfy_gonder(is_, ayar):
+    """Telefona anlik bildirim (ntfy.sh). Konu adi NTFY_TOPIC gizli degiskeninde."""
+    konu = os.environ.get("NTFY_TOPIC")
+    if not konu:
+        return
+    ai = is_.get("ai") or {}
+    baslik = f"[{ai.get('puan', '?')}/10] {is_['site']}: {is_['baslik']}"[:200]
+    govde = f"{is_['butce']} | {is_['teklif']}\n{ai.get('neden', '')}"[:900]
+    try:
+        r = requests.post(f"https://ntfy.sh/{konu}", data=govde.encode("utf-8"),
+                          headers={"Title": baslik.encode("utf-8"),
+                                   "Click": is_["link"], "Priority": "high", "Tags": "briefcase"},
+                          timeout=ZAMAN_ASIMI)
+        if not r.ok:
+            log("ntfy hata:", r.status_code, r.text[:200])
+    except Exception as e:
+        log("ntfy hata:", e)
+
+
 def mesaj_olustur(is_, portfoy):
     e = html.escape
     teklif = teklif_metni(is_, portfoy)
@@ -459,6 +487,23 @@ def main():
     # web sayfasi: uygun isler her zaman listeye eklenir (ilk calismada da)
     web_listesine_ekle(tum_isler, ayar["portfoy"])
     log(f"Web listesine {len(tum_isler)} is eklendi.")
+
+    # Telefon bildirimi (ntfy): ilk kez ayarlandiginda bir deneme bildirimi
+    if os.environ.get("NTFY_TOPIC") and not gorulen.get("_ntfy_ok"):
+        try:
+            requests.post(f"https://ntfy.sh/{os.environ['NTFY_TOPIC']}",
+                          data="Bildirimler açık. Puanı yüksek yeni iş çıkınca buraya düşecek.".encode("utf-8"),
+                          headers={"Title": "Is Avcisi baglandi", "Tags": "white_check_mark"},
+                          timeout=ZAMAN_ASIMI)
+            gorulen["_ntfy_ok"] = True
+        except Exception as e:
+            log("ntfy deneme hata:", e)
+
+    # Telefon bildirimi (ntfy): sadece puani yuksek yeni isler
+    bildirim_puan = ayar.get("bildirim", {}).get("en_az_puan", 8)
+    for is_ in tum_isler[:5]:
+        if (is_.get("ai") or {}).get("puan", 0) >= bildirim_puan:
+            ntfy_gonder(is_, ayar)
 
     # Telegram (istege bagli): ilk calismada eski ilanlarla bombardiman yapma
     if ilk_calisma:
