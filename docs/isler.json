@@ -1,6 +1,25 @@
 {
  "isler": [
   {
+   "site": "Freelancer",
+   "baslik": "Capital Partner for XAUUSD Bot",
+   "link": "https://www.freelancer.com/projects/algorithmic-trading/Capital-Partner-for-XAUUSD-Bot",
+   "butce": "USD 250.0-750.0 (~$750)",
+   "teklif": "10 teklif",
+   "ozet": "I have a proven XAUUSD trading bot and need support connecting with an Individual investor who can provide trading capital.\n\nIn return, the investor will receive A share of trading profits. I can share Verified live trading account records with serious potential investors to demonstrate the bot’s hi",
+   "yetenekler": "Financial Research Financial Markets Financial Analysis Trading Investment Management Financial Consulting Trading Bot Development Algorithmic Trading",
+   "kategori": "python",
+   "ai": {
+    "model": "openrouter/free",
+    "puan": 7,
+    "neden": "Sezai'in XAUUSD bota geliştirme yetisi ve finansal analiz/trading bilgiye sahip olması, bu işi karşılayabilmektedir.",
+    "fiyat": "USD 250-750",
+    "sure": 5
+   },
+   "bulundu": 1798402283,
+   "teklif_metni": "Merhaba Sezai! Ben Cyraennn'ın 'Klan Sistemi' GitHub portfolosundan gelen bir yazılım geliştiricim ve XAUUSD bota ile ilgili bir yatırım partneri olarak size yardımcı olurum. Bu işinizde bota bağlamayı, yatırımcı için parayı temin etmeni ve ortaklıkları kurmayı yönetmek istiyorum. Portfoyu https://github.com/Cyraennn/klan-sistemi linkiyle paylaşın, teslimden sonra bir demo gösterip çalışkanızı sağlayabilirim. Bakım ve güncellemlerinizi bana bildirebilirim, zamanında çalışacak şekilde ayarlayabilirim. Lütfen bir kez teslim olduğunda demo göstermeye hazırım."
+  },
+  {
    "site": "R10",
    "baslik": "Yemeksepeti API Entegrasyon",
    "link": "https://www.r10.net/showthread.php?t=4894453",
@@ -271,5 +290,5 @@
    "teklif_metni": "Merhaba, Telegram botunuzu Python ile geliştirebilirim. python-telegram-bot kütüphanesiyle komut menüleri, grup ve özel mesaj yönetimi, API'den veri çekme, otomatik bildirim ve yönetici komutları gibi özellikleri eklerim; botu VPS veya ücretsiz bir platformda sürekli çalışacak şekilde kurarım. Çalışmalarıma https://github.com/Cyraennn/klan-sistemi adresinden ulaşabilirsiniz. Teslimden önce bota canlı erişim verip sizinle birlikte test ederiz, eksik özellikleri tamamlarım. Botun tam olarak ne yapmasını istiyorsunuz; hangi komutlar ve otomatik görevler bulunmalı?"
   }
  ],
- "son_tarama": 1798386216
+ "son_tarama": 1798402283
 }
